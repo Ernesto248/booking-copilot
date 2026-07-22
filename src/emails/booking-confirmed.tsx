@@ -1,0 +1,6 @@
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
+
+export function BookingConfirmedEmail({ locale = "en-US", clientName = "Jordan", date = "July 24 at 11:00 AM" }: { locale?: "en-US" | "es-US"; clientName?: string; date?: string }) {
+  const es = locale === "es-US";
+  return <Html><Head/><Preview>{es ? "Tu cita está confirmada" : "Your appointment is confirmed"}</Preview><Body style={{ background: "#f2f0e8", fontFamily: "Arial, sans-serif", padding: "32px 12px" }}><Container style={{ background: "white", borderRadius: 24, padding: 32, maxWidth: 560 }}><Text style={{ fontWeight: 800, fontSize: 13 }}>BOOKING COPILOT</Text><Heading>{es ? `Todo listo, ${clientName}.` : `You’re booked, ${clientName}.`}</Heading><Text>{es ? `Alex confirmó tu depósito y reservó tu cita para ${date}.` : `Alex confirmed your deposit and booked your appointment for ${date}.`}</Text><Section style={{ marginTop: 28 }}><Button href={`${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}${es ? "/es" : ""}/portal/demo-token`} style={{ background: "#0c0d0d", color: "white", padding: "13px 22px", borderRadius: 99 }}>{es ? "Ver detalles" : "View details"}</Button></Section></Container></Body></Html>;
+}
